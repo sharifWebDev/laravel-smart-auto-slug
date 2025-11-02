@@ -153,10 +153,3 @@ This package is open-sourced software licensed under the [MIT license](LICENSE).
 
 - Email: [sharif.webpro@gmail.com](mailto:sharif.webpro@gmail.com)
 - Website: [https://sharifwebdev.github.io/](https://sharifwebdev.github.io/)
-
-  git init
-  git add .
-  git commit -m "first commit"
-  git branch -M main
-  git remote add origin https://github.com/sharifWebDev/laravel-smart-auto-slug.git
-  git push -u origin main
