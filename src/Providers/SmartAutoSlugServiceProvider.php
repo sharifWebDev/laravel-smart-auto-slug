@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Sharifuddin\LaravelSmartAutoSlug\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Sharifuddin\LaravelSmartAutoSlug\SmartAutoSlug;
 
-class SmartAutoSlugServiceProvider extends ServiceProvider
+final class SmartAutoSlugServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
@@ -34,8 +35,8 @@ class SmartAutoSlugServiceProvider extends ServiceProvider
      */
     private function registerFacades(): void
     {
-        $this->app->singleton('smart-auto-slug', function ($app) {
-            return new \Sharifuddin\LaravelSmartAutoSlug\SmartAutoSlug();
+        $this->app->singleton('smart-auto-slug', function () {
+            return new SmartAutoSlug();
         });
     }
 
@@ -45,7 +46,6 @@ class SmartAutoSlugServiceProvider extends ServiceProvider
     private function publishResources(): void
     {
         if ($this->app->runningInConsole()) {
-            // For Laravel 8+ we can use the publish method
             $this->publishes([
                 __DIR__ . '/../../config/smart-auto-slug.php' => config_path('smart-auto-slug.php'),
             ], 'smart-auto-slug-config');
